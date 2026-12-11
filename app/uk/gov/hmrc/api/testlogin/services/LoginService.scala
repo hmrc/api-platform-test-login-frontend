@@ -40,7 +40,7 @@ class LoginService @Inject() (apiPlatformTestUserConnector: ApiPlatformTestUserC
     Map(
       sessionId            -> SessionId(s"session-${UUID.randomUUID}").value,
       authToken            -> authSession.authBearerToken,
-      lastRequestTimestamp -> instant().toEpochMilli.toString
+      lastRequestTimestamp -> instant.toEpochMilli.toString
     )
   )
 }

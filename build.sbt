@@ -8,11 +8,22 @@ lazy val appName = "api-platform-test-login-frontend"
 Global / bloopAggregateSourceDependencies := true
 Global / bloopExportJarClassifiers := Some(Set("sources"))
 
-ThisBuild / scalaVersion := "2.13.18"
+ThisBuild / scalaVersion := "3.7.4"
 ThisBuild / majorVersion := 0
 ThisBuild / semanticdbEnabled := true
 ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
 ThisBuild / libraryDependencySchemes += "org.scala-lang.modules" %% "scala-xml" % VersionScheme.Always
+
+
+lazy val commonScalacOptions = Seq(
+  // https://www.scala-lang.org/2021/01/12/configuring-and-suppressing-warnings.html
+  // suppress warnings in generated routes files
+  "-Wconf:src=routes/.*:s",
+  "-Wconf:msg=Implicit parameters should be provided with a `using` clause:s", // TODO - remove once Play is really Scala 3
+  "-Wconf:msg=unused explicit parameter&src=html/.*:s",
+  "-Wconf:msg=unused implicit parameter&src=html/.*:s",
+  "-Wconf:msg=unused import&src=html/.*:s"
+)
 
 lazy val microservice = Project(appName, file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)
@@ -36,12 +47,7 @@ lazy val microservice = Project(appName, file("."))
     )
   )
   .settings(
-    scalacOptions ++= Seq(
-      "-Wconf:cat=unused&src=views/.*\\.scala:s",
-      // https://www.scala-lang.org/2021/01/12/configuring-and-suppressing-warnings.html
-      // suppress warnings in generated routes files
-      "-Wconf:src=routes/.*:s"
-    )
+    scalacOptions ++= commonScalacOptions
   )
 
 lazy val it = (project in file("it"))
