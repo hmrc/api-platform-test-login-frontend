@@ -43,7 +43,7 @@ lazy val microservice = Project(appName, file("."))
   .settings(
     TwirlKeys.templateImports ++= Seq(
       "play.twirl.api.HtmlFormat",
-      "uk.gov.hmrc.govukfrontend.views.html.components._"
+      "uk.gov.hmrc.govukfrontend.views.html.components.*"
     )
   )
   .settings(

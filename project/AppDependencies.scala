@@ -1,6 +1,6 @@
-import sbt._
+import sbt.*
 import play.core.PlayVersion
-import play.sbt.PlayImport._
+import play.sbt.PlayImport.*
 
 
 object AppDependencies {

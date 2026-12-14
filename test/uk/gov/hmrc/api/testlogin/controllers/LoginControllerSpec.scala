@@ -38,13 +38,13 @@ import uk.gov.hmrc.api.testlogin.views.html.*
 class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
 
   trait Setup {
-    implicit val materializer: Materializer = app.injector.instanceOf[Materializer]
-    private val csrfAddToken                = app.injector.instanceOf[play.filters.csrf.CSRFAddToken]
+    given materializer: Materializer = app.injector.instanceOf[Materializer]
+    private val csrfAddToken         = app.injector.instanceOf[play.filters.csrf.CSRFAddToken]
 
     val messagesApi: MessagesApi               = app.injector.instanceOf[MessagesApi]
     val loginService: LoginService             = mock[LoginService]
     val continueUrlService: ContinueUrlService = mock[ContinueUrlService]
-    implicit val appConfig: AppConfig          = app.injector.instanceOf[AppConfig]
+    given appConfig: AppConfig                 = app.injector.instanceOf[AppConfig]
     val errorHandler: ErrorHandler             = app.injector.instanceOf[ErrorHandler]
     val mcc                                    = app.injector.instanceOf[MessagesControllerComponents]
     val loginView                              = app.injector.instanceOf[LoginView]

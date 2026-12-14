@@ -53,8 +53,8 @@ trait WireMockSugar extends BeforeAndAfterEach with BeforeAndAfterAll with WireM
 trait WireMockJsonSugar {
 
   implicit class withJsonRequestBodySyntax(bldr: MappingBuilder) {
-    import com.github.tomakehurst.wiremock.client.WireMock._
-    import play.api.libs.json._
+    import com.github.tomakehurst.wiremock.client.WireMock.*
+    import play.api.libs.json.*
 
     def withJsonRequestBody[T](t: T)(implicit writes: Writes[T]): MappingBuilder = {
       bldr.withRequestBody(equalTo(Json.toJson(t).toString))
@@ -62,7 +62,7 @@ trait WireMockJsonSugar {
   }
 
   implicit class withJsonBodySyntax(bldr: ResponseDefinitionBuilder) {
-    import play.api.libs.json._
+    import play.api.libs.json.*
 
     def withJsonBody[T](t: T)(implicit writes: Writes[T]): ResponseDefinitionBuilder = {
       bldr.withBody(Json.toJson(t).toString)
