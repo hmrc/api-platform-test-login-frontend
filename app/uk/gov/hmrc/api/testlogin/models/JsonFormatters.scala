@@ -20,14 +20,14 @@ import play.api.libs.json.{Format, Json, OFormat}
 import uk.gov.hmrc.play.json.Union
 
 object JsonFormatters {
-  implicit val formatTestIndividual: OFormat[TestIndividual]     = Json.format[TestIndividual]
-  implicit val formatTestOrganisation: OFormat[TestOrganisation] = Json.format[TestOrganisation]
+  given formatTestIndividual: OFormat[TestIndividual]     = Json.format[TestIndividual]
+  given formatTestOrganisation: OFormat[TestOrganisation] = Json.format[TestOrganisation]
 
-  implicit val formatTestUser: Format[TestUser] = Union.from[TestUser]("userType")
+  given formatTestUser: Format[TestUser] = Union.from[TestUser]("userType")
     .and[TestIndividual](UserType.INDIVIDUAL.toString)
     .and[TestOrganisation](UserType.ORGANISATION.toString)
     .format
 
-  implicit val formatLoginRequest: OFormat[LoginRequest]                     = Json.format[LoginRequest]
-  implicit val formatAuthenticationResponse: OFormat[AuthenticationResponse] = Json.format[AuthenticationResponse]
+  given formatLoginRequest: OFormat[LoginRequest]                     = Json.format[LoginRequest]
+  given formatAuthenticationResponse: OFormat[AuthenticationResponse] = Json.format[AuthenticationResponse]
 }

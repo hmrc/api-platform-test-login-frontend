@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.testlogin.config
+package uk.gov.hmrc.api.testlogin.config
 
 import java.time.Instant
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
-import scala.concurrent.duration._
+import scala.concurrent.duration.*
 
 import org.apache.pekko.stream.Materializer
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
-import play.api.mvc._
+import play.api.mvc.*
 import play.api.test.FakeRequest
 import uk.gov.hmrc.play.bootstrap.frontend.filters.SessionTimeoutFilterConfig
 
@@ -35,7 +35,7 @@ class SessionTimeoutFilterWithWhitelistSpec extends AsyncHmrcSpec with GuiceOneA
 
   trait Setup {
 
-    implicit val mat: Materializer = app.injector.instanceOf[Materializer]
+    given mat: Materializer = app.injector.instanceOf[Materializer]
 
     val config = new SessionTimeoutFilterConfig(
       timeoutDuration = 1.second,

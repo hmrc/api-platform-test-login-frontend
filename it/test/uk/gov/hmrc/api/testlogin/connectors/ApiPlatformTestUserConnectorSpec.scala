@@ -18,14 +18,14 @@ package uk.gov.hmrc.api.testlogin.connectors
 
 import scala.concurrent.ExecutionContext.Implicits.global
 
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
 import play.api.http.HeaderNames.{AUTHORIZATION, LOCATION}
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.Json
-import play.api.libs.json.Json._
+import play.api.libs.json.Json.*
 import play.api.{Application, Environment}
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
@@ -33,7 +33,7 @@ import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
 import uk.gov.hmrc.api.testlogin.AsyncHmrcSpec
 import uk.gov.hmrc.api.testlogin.config.AppConfig
 import uk.gov.hmrc.api.testlogin.helpers.WireMockSugar
-import uk.gov.hmrc.api.testlogin.models.JsonFormatters._
+import uk.gov.hmrc.api.testlogin.models.JsonFormatters.given
 import uk.gov.hmrc.api.testlogin.models.{AuthenticatedSession, LoginFailed, LoginRequest}
 
 class ApiPlatformTestUserConnectorSpec extends AsyncHmrcSpec with WireMockSugar with GuiceOneAppPerSuite {
@@ -49,14 +49,13 @@ class ApiPlatformTestUserConnectorSpec extends AsyncHmrcSpec with WireMockSugar 
       .build()
 
   trait Setup {
-    implicit val hc: HeaderCarrier = HeaderCarrier()
+    given hc: HeaderCarrier = HeaderCarrier()
 
     val appConfig = mock[AppConfig]
 
     val underTest = new ApiPlatformTestUserConnector(
       fakeApplication().injector.instanceOf[HttpClientV2],
-      appConfig,
-      fakeApplication().injector.instanceOf[Environment]
+      appConfig
     )
 
     when(appConfig.serviceUrl).thenReturn(wireMockUrl)

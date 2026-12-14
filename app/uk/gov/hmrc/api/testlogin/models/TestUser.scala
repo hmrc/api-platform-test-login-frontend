@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.api.testlogin.models
 
-import uk.gov.hmrc.domain._
+import uk.gov.hmrc.domain.*
 
 sealed trait TestUser {
   val userId: String

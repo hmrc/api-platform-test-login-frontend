@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.testlogin.services
+package uk.gov.hmrc.api.testlogin.services
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future.{failed, successful}
@@ -29,7 +29,7 @@ import uk.gov.hmrc.http.{HeaderCarrier, SessionKeys}
 
 import uk.gov.hmrc.api.testlogin.AsyncHmrcSpec
 import uk.gov.hmrc.api.testlogin.connectors.ApiPlatformTestUserConnector
-import uk.gov.hmrc.api.testlogin.models._
+import uk.gov.hmrc.api.testlogin.models.*
 import uk.gov.hmrc.api.testlogin.services.LoginService
 
 class LoginServiceSpec extends AsyncHmrcSpec with BeforeAndAfterAll with FixedClock {
@@ -37,7 +37,7 @@ class LoginServiceSpec extends AsyncHmrcSpec with BeforeAndAfterAll with FixedCl
   val user = TestIndividual("543212311772", SaUtr("1097172564"), Nino("AA100010B"))
 
   trait Setup {
-    implicit val hc: HeaderCarrier   = HeaderCarrier()
+    given hc: HeaderCarrier          = HeaderCarrier()
     val apiPlatformTestUserConnector = mock[ApiPlatformTestUserConnector]
     val underTest                    = new LoginService(apiPlatformTestUserConnector, clock)
   }

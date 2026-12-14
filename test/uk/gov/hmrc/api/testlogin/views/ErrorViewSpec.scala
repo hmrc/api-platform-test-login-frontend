@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.testlogin.views
+package uk.gov.hmrc.api.testlogin.views
 
 import javax.inject.Inject
 
@@ -32,8 +32,8 @@ class ErrorViewSpec @Inject() (govUkWrapper: GovUkWrapper) extends AsyncHmrcSpec
     "render correctly when when title, heading and message" in {
       val message = "Error Message"
 
-      val messages           = app.injector.instanceOf[Messages]
-      implicit val appConfig = mock[AppConfig]
+      val messages               = app.injector.instanceOf[Messages]
+      given appConfig: AppConfig = mock[AppConfig]
 
       val page = new ErrorView(govUkWrapper).render("", "", message, FakeRequest(), messages, appConfig)
 

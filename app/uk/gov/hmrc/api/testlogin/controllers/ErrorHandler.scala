@@ -26,9 +26,9 @@ import play.twirl.api.Html
 import uk.gov.hmrc.play.bootstrap.frontend.http.FrontendErrorHandler
 
 import uk.gov.hmrc.api.testlogin.config.AppConfig
-import uk.gov.hmrc.api.testlogin.views.html._
+import uk.gov.hmrc.api.testlogin.views.html.*
 
-class ErrorHandler @Inject() (val messagesApi: MessagesApi, val configuration: Configuration, errorView: ErrorView)(implicit val appConfig: AppConfig, val ec: ExecutionContext)
+class ErrorHandler @Inject() (val messagesApi: MessagesApi, val configuration: Configuration, errorView: ErrorView)(using appConfig: AppConfig, val ec: ExecutionContext)
     extends FrontendErrorHandler {
 
   override def standardErrorTemplate(pageTitle: String, heading: String, message: String)(implicit requestHeader: RequestHeader): Future[Html] = {
