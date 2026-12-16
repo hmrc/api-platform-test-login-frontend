@@ -16,13 +16,13 @@
 
 package uk.gov.hmrc.api.testlogin.stubs
 
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 
 import play.api.http.HeaderNames
 import play.api.http.Status.{CREATED, UNAUTHORIZED}
 
 import uk.gov.hmrc.api.testlogin.helpers.WireMockJsonSugar
-import uk.gov.hmrc.api.testlogin.models.JsonFormatters._
+import uk.gov.hmrc.api.testlogin.models.JsonFormatters.given
 import uk.gov.hmrc.api.testlogin.models.{AuthenticatedSession, AuthenticationResponse, LoginRequest}
 
 object ApiPlatformTestUserStub extends WireMockJsonSugar {

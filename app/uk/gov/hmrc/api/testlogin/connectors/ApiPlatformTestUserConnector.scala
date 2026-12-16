@@ -19,19 +19,19 @@ package uk.gov.hmrc.api.testlogin.connectors
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
-import play.api.Environment
 import play.api.http.{HeaderNames, Status}
 import play.api.libs.json.Json
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import play.api.libs.ws.JsonBodyWritables
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 
 import uk.gov.hmrc.api.testlogin.config.AppConfig
-import uk.gov.hmrc.api.testlogin.models.JsonFormatters._
-import uk.gov.hmrc.api.testlogin.models._
+import uk.gov.hmrc.api.testlogin.models.*
+import uk.gov.hmrc.api.testlogin.models.JsonFormatters.given
 
 @Singleton
-class ApiPlatformTestUserConnector @Inject() (httpClient: HttpClientV2, appConfig: AppConfig, environment: Environment)(implicit ec: ExecutionContext) {
+class ApiPlatformTestUserConnector @Inject() (httpClient: HttpClientV2, appConfig: AppConfig)(implicit ec: ExecutionContext) extends JsonBodyWritables {
 
   import appConfig.serviceUrl
 

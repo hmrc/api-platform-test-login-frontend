@@ -19,7 +19,7 @@ package uk.gov.hmrc.api.testlogin.pages
 import uk.gov.hmrc.api.testlogin.helpers.WebPage
 
 class ContinuePage(port: Int) extends WebPage {
-  import ContinuePage._
+  import ContinuePage.*
   override val url: String = s"http://localhost:$port$path"
 
   val pageTitle = "Continue Page"

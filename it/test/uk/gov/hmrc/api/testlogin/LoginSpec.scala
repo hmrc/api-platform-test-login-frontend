@@ -16,14 +16,14 @@
 
 package uk.gov.hmrc.api.testlogin
 
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
-import uk.gov.hmrc.domain._
+import uk.gov.hmrc.domain.*
 import uk.gov.hmrc.selenium.webdriver.Driver
 
 import uk.gov.hmrc.api.testlogin.models.{AuthenticatedSession, LoginRequest, TestIndividual}
 import uk.gov.hmrc.api.testlogin.pages.{ContinuePage, LoginPage}
-import uk.gov.hmrc.api.testlogin.stubs.ApiPlatformTestUserStub._
+import uk.gov.hmrc.api.testlogin.stubs.ApiPlatformTestUserStub.*
 import uk.gov.hmrc.api.testlogin.stubs.{ApiPlatformTestUserStub, ContinuePageStub}
 
 class LoginSpec extends BaseSpec {

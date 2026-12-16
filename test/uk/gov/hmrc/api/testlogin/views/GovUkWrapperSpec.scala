@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.testlogin.views
+package uk.gov.hmrc.api.testlogin.views
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -29,7 +29,7 @@ import play.twirl.api.Html
 
 import uk.gov.hmrc.api.testlogin.AsyncHmrcSpec
 import uk.gov.hmrc.api.testlogin.config.AppConfig
-import uk.gov.hmrc.api.testlogin.views.html._
+import uk.gov.hmrc.api.testlogin.views.html.*
 
 class GovUkWrapperSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
 
@@ -39,9 +39,9 @@ class GovUkWrapperSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
       .build()
 
   trait Setup {
-    implicit val fakeRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
-    implicit val messagesProvider: MessagesProvider               = MessagesImpl(Lang(java.util.Locale.ENGLISH), new DefaultMessagesApi())
-    implicit val appConfig: AppConfig                             = mock[AppConfig]
+    given fakeRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
+    given messagesProvider: MessagesProvider               = MessagesImpl(Lang(java.util.Locale.ENGLISH), new DefaultMessagesApi())
+    given appConfig: AppConfig                             = mock[AppConfig]
 
     val govUkWrapper = app.injector.instanceOf[GovUkWrapper]
     when(appConfig.analyticsHost).thenReturn("")

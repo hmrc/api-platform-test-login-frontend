@@ -18,8 +18,8 @@ package uk.gov.hmrc.api.testlogin
 
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock
-import com.github.tomakehurst.wiremock.core.WireMockConfiguration._
-import org.scalatest._
+import com.github.tomakehurst.wiremock.core.WireMockConfiguration.*
+import org.scalatest.*
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatestplus.play.guice.GuiceOneServerPerTest
@@ -60,7 +60,7 @@ trait BaseSpec
         "microservice.services.api-platform-test-user.port" -> stubPort,
         "metrics.jvm"                                       -> false
       )
-      .configure(testSpecificConfiguration: _*)
+      .configure(testSpecificConfiguration*)
       .in(Mode.Prod)
       .build()
   }

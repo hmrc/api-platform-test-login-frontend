@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.testlogin.controllers
+package uk.gov.hmrc.api.testlogin.controllers
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -26,25 +26,25 @@ import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.MessagesApi
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result, Session}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 
 import uk.gov.hmrc.api.testlogin.AsyncHmrcSpec
 import uk.gov.hmrc.api.testlogin.config.AppConfig
 import uk.gov.hmrc.api.testlogin.controllers.{ErrorHandler, LoginController}
 import uk.gov.hmrc.api.testlogin.models.{LoginFailed, LoginRequest}
 import uk.gov.hmrc.api.testlogin.services.{ContinueUrlService, LoginService}
-import uk.gov.hmrc.api.testlogin.views.html._
+import uk.gov.hmrc.api.testlogin.views.html.*
 
 class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
 
   trait Setup {
-    implicit val materializer: Materializer = app.injector.instanceOf[Materializer]
-    private val csrfAddToken                = app.injector.instanceOf[play.filters.csrf.CSRFAddToken]
+    given materializer: Materializer = app.injector.instanceOf[Materializer]
+    private val csrfAddToken         = app.injector.instanceOf[play.filters.csrf.CSRFAddToken]
 
     val messagesApi: MessagesApi               = app.injector.instanceOf[MessagesApi]
     val loginService: LoginService             = mock[LoginService]
     val continueUrlService: ContinueUrlService = mock[ContinueUrlService]
-    implicit val appConfig: AppConfig          = app.injector.instanceOf[AppConfig]
+    given appConfig: AppConfig                 = app.injector.instanceOf[AppConfig]
     val errorHandler: ErrorHandler             = app.injector.instanceOf[ErrorHandler]
     val mcc                                    = app.injector.instanceOf[MessagesControllerComponents]
     val loginView                              = app.injector.instanceOf[LoginView]
@@ -55,9 +55,7 @@ class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
   }
 
   "showLoginPage" should {
-
     "display the login page" in new Setup {
-
       when(continueUrlService.isValidContinueUrl(*)).thenReturn(true)
 
       val result = execute(underTest.showLoginPage("/continueUrl"))
@@ -66,7 +64,6 @@ class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
     }
 
     "return a 400 if the continue URL is invalid" in new Setup {
-
       when(continueUrlService.isValidContinueUrl(*)).thenReturn(false)
 
       val result = execute(underTest.showLoginPage("/continueUrl"))
@@ -75,7 +72,6 @@ class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
     }
 
     "display the Create Test User link which opens a new browser-tab" in new Setup {
-
       when(continueUrlService.isValidContinueUrl(*)).thenReturn(true)
 
       val result = execute(underTest.showLoginPage("/continueUrl"))
@@ -87,15 +83,15 @@ class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
   }
 
   "login" should {
-
     val loginRequest = LoginRequest("aUser", "aPassword")
     val continueUrl  = "/continueUrl"
     val request      = FakeRequest()
       .withFormUrlEncodedBody("userId" -> loginRequest.username, "password" -> loginRequest.password, "continue" -> continueUrl)
+      .withMethod("POST")
 
     "display invalid userId or password when the credentials are invalid" in new Setup {
       when(continueUrlService.isValidContinueUrl(*)).thenReturn(true)
-      when(loginService.authenticate(refEq(loginRequest))(*, *)).thenReturn(failed(LoginFailed("")))
+      when(loginService.authenticate(eqTo(loginRequest))(using *, *)).thenReturn(failed(LoginFailed("")))
 
       val result = execute(underTest.login(), request = request)
 
@@ -113,7 +109,7 @@ class LoginControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite {
     "redirect to the continueUrl with the session when the credentials are valid and the continue URL is valid" in new Setup {
       when(continueUrlService.isValidContinueUrl(*)).thenReturn(true)
       val sessionIn = Session(Map("authBearerToken" -> "Bearer AUTH_TOKEN"))
-      when(loginService.authenticate(refEq(loginRequest))(*, *)).thenReturn(successful(sessionIn))
+      when(loginService.authenticate(refEq(loginRequest))(using *, *)).thenReturn(successful(sessionIn))
 
       val result = underTest.login()(request)
 

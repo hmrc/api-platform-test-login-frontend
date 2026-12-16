@@ -23,15 +23,15 @@ import scala.concurrent.Future.successful
 import org.apache.pekko.stream.Materializer
 
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 import play.api.mvc.{AnyContent, MessagesControllerComponents, Request}
-import uk.gov.hmrc.play.bootstrap.controller.WithUnsafeDefaultFormBinding
+import uk.gov.hmrc.play.bootstrap.controller.WithUrlEncodedOnlyFormBinding
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 
 import uk.gov.hmrc.api.testlogin.config.AppConfig
 import uk.gov.hmrc.api.testlogin.models.{LoginFailed, LoginRequest}
 import uk.gov.hmrc.api.testlogin.services.{ContinueUrlService, LoginService}
-import uk.gov.hmrc.api.testlogin.views.html._
+import uk.gov.hmrc.api.testlogin.views.html.*
 
 @Singleton
 class LoginController @Inject() (
@@ -40,10 +40,9 @@ class LoginController @Inject() (
     continueUrlService: ContinueUrlService,
     mcc: MessagesControllerComponents,
     loginView: LoginView
-  )(implicit val mat: Materializer,
-    val appConfig: AppConfig,
+  )(using appConfig: AppConfig,
     val ec: ExecutionContext
-  ) extends FrontendController(mcc) with WithUnsafeDefaultFormBinding {
+  ) extends FrontendController(mcc) with WithUrlEncodedOnlyFormBinding {
 
   case class LoginForm(userId: String, password: String, continue: String)
 
@@ -52,7 +51,7 @@ class LoginController @Inject() (
       "userId"   -> nonEmptyText,
       "password" -> nonEmptyText,
       "continue" -> nonEmptyText
-    )(LoginForm.apply)(LoginForm.unapply)
+    )(LoginForm.apply)(f => Some(f.userId, f.password, f.continue))
   )
 
   def showLoginPage(continue: String) = Action.async { implicit request =>
@@ -64,13 +63,13 @@ class LoginController @Inject() (
       loginService.authenticate(LoginRequest(loginForm.userId, loginForm.password)) map { session =>
         Redirect(loginForm.continue).withSession(session)
       } recover {
-        case e: LoginFailed =>
+        case _: LoginFailed =>
           Unauthorized(loginView(loginForm.continue, Some("Invalid user ID or password. Try again.")))
       }
     }
 
     loginForm.bindFromRequest().fold(
-      formWithErrors => badRequest(),
+      _ => badRequest(),
       loginForm => if (continueUrlService.isValidContinueUrl(loginForm.continue)) handleLogin(loginForm) else badRequest()
     )
   }

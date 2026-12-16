@@ -23,7 +23,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 import play.api.mvc.Session
 import uk.gov.hmrc.apiplatform.modules.common.services.ClockNow
-import uk.gov.hmrc.http.SessionKeys._
+import uk.gov.hmrc.http.SessionKeys.{authToken, lastRequestTimestamp, sessionId}
 import uk.gov.hmrc.http.{HeaderCarrier, SessionId}
 
 import uk.gov.hmrc.api.testlogin.connectors.ApiPlatformTestUserConnector
@@ -32,7 +32,7 @@ import uk.gov.hmrc.api.testlogin.models.{AuthenticatedSession, LoginRequest}
 @Singleton
 class LoginService @Inject() (apiPlatformTestUserConnector: ApiPlatformTestUserConnector, val clock: Clock) extends ClockNow {
 
-  def authenticate(loginRequest: LoginRequest)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Session] = {
+  def authenticate(loginRequest: LoginRequest)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Session] = {
     apiPlatformTestUserConnector.authenticate(loginRequest) map (buildSession(_, loginRequest))
   }
 
@@ -40,7 +40,7 @@ class LoginService @Inject() (apiPlatformTestUserConnector: ApiPlatformTestUserC
     Map(
       sessionId            -> SessionId(s"session-${UUID.randomUUID}").value,
       authToken            -> authSession.authBearerToken,
-      lastRequestTimestamp -> instant().toEpochMilli.toString
+      lastRequestTimestamp -> instant.toEpochMilli.toString
     )
   )
 }

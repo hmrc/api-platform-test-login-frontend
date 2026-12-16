@@ -1,13 +1,13 @@
-import sbt._
+import sbt.*
 import play.core.PlayVersion
-import play.sbt.PlayImport._
+import play.sbt.PlayImport.*
 
 
 object AppDependencies {
   def apply() = compile ++ test
 
   lazy val bootstrapVersion    = "10.9.0"
-  lazy val commonDomainVersion = "0.19.0"
+  lazy val commonDomainVersion = "1.4.0"
 
   private lazy val compile = Seq(
     "uk.gov.hmrc"             %% "bootstrap-frontend-play-30"      % bootstrapVersion,
@@ -20,7 +20,7 @@ object AppDependencies {
     "uk.gov.hmrc"             %% "bootstrap-test-play-30"              % bootstrapVersion,
     "org.jsoup"               %  "jsoup"                               % "1.15.4",
     "uk.gov.hmrc"             %% "ui-test-runner"                      % "0.46.0",
-    "org.mockito"             %% "mockito-scala-scalatest"             % "1.17.30",
+    "org.mockito"             %% "mockito-scala-scalatest"             % "2.2.4",
     "uk.gov.hmrc"             %% "api-platform-common-domain-fixtures" % commonDomainVersion
   ).map(_ % "test")
 }
